@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Cup 2026 — Los Angeles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #C8102E;
+      --blue: #002868;
+      --gold: #F5A623;
+      --white: #ffffff;
+      --gray: #f4f5f7;
+      --dark: #0a0a0f;
+      --text: #1a1a2e;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,16,46,0.35) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(0,40,104,0.4) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 20% 70%, rgba(245,166,35,0.15) 0%, transparent 60%);
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245,166,35,0.15);
+      border: 1px solid rgba(245,166,35,0.4);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 span.wc { color: var(--gold); }
+    .hero h1 span.la {
+      display: block;
+      -webkit-text-stroke: 2px rgba(255,255,255,0.6);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.25rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* COUNTDOWN */
+    .countdown-section {
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1rem;
+    }
+
+    .countdown-next {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .countdown-timer {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .time-block {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      min-width: 80px;
+    }
+
+    .time-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-unit {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.25rem;
+    }
+
+    /* SCHEDULE */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title span { color: var(--gold); }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.5);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .tab:hover, .tab.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+    }
+
+    .matches-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .match-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .match-card:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    .match-card.featured {
+      background: linear-gradient(135deg, rgba(200,16,46,0.12), rgba(0,40,104,0.12));
+      border-color: rgba(200,16,46,0.3);
+    }
+
+    .match-card.featured:hover {
+      border-color: rgba(200,16,46,0.5);
+    }
+
+    .match-date { }
+    .match-day {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.4);
+    }
+    .match-date-num {
+      font-size: 1.4rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .match-time {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.25rem;
+    }
+
+    .match-teams {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .team {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .team-flag {
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    .team-name {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .vs {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+    }
+
+    .match-meta {
+      text-align: right;
+    }
+
+    .round-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid;
+    }
+
+    .round-badge.group {
+      color: rgba(255,255,255,0.6);
+      border-color: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .round-badge.r32 {
+      color: #60a5fa;
+      border-color: rgba(96,165,250,0.3);
+      background: rgba(96,165,250,0.08);
+    }
+
+    .round-badge.qf {
+      color: var(--gold);
+      border-color: rgba(245,166,35,0.4);
+      background: rgba(245,166,35,0.08);
+    }
+
+    .usa-tag {
+      display: block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.5rem;
+    }
+
+    /* STADIUM */
+    .stadium-section {
+      background: rgba(255,255,255,0.02);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .stadium-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .stadium-info h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    .stadium-info p {
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .stadium-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .fact {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .fact-value {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .fact-label {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.25rem;
+    }
+
+    .stadium-visual {
+      background: linear-gradient(135deg, rgba(200,16,46,0.15), rgba(0,40,104,0.2));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stadium-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(245,166,35,0.1), transparent 70%);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2rem;
+      text-align: center;
+      color: rgba(255,255,255,0.25);
+      font-size: 0.8rem;
+    }
+
+    footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .match-card {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .match-meta { text-align: left; }
+      .stadium-grid { grid-template-columns: 1fr; }
+      .stadium-visual { height: 200px; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="badge">⚽ FIFA World Cup 2026™ — Host City</div>
+      <h1>
+        <span class="wc">World Cup</span>
+        <span class="la">Los Angeles</span>
+      </h1>
+      <p class="hero-sub">8 Matches · SoFi Stadium · June 12 – July 10, 2026</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">8</div>
+          <div class="stat-label">Matches</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">70K</div>
+          <div class="stat-label">Capacity</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">48</div>
+          <div class="stat-label">Nations</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">USA Games</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="countdown-section">
+    <div class="countdown-label">Next match at SoFi Stadium</div>
+    <div class="countdown-next">🇺🇸 USA vs 🇵🇾 Paraguay — June 12, 2026 · 9:00 PM PT</div>
+    <div class="countdown-timer" id="timer">
+      <div class="time-block"><div class="time-num" id="days">--</div><div class="time-unit">Days</div></div>
+      <div class="time-block"><div class="time-num" id="hours">--</div><div class="time-unit">Hours</div></div>
+      <div class="time-block"><div class="time-num" id="mins">--</div><div class="time-unit">Mins</div></div>
+      <div class="time-block"><div class="time-num" id="secs">--</div><div class="time-unit">Secs</div></div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Full <span>Schedule</span></h2>
+      <div class="filter-tabs">
+        <button class="tab active" onclick="filterMatches('all', this)">All</button>
+        <button class="tab" onclick="filterMatches('group', this)">Group Stage</button>
+        <button class="tab" onclick="filterMatches('knockout', this)">Knockout</button>
+        <button class="tab" onclick="filterMatches('usa', this)">🇺🇸 USA</button>
+      </div>
+    </div>
+
+    <div class="matches-grid" id="matchesGrid">
+
+      <div class="match-card featured" data-stage="group" data-usa="true">
+        <div class="match-date">
+          <div class="match-day">Thursday</div>
+          <div class="match-date-num">Jun 12</div>
+          <div class="match-time">9:00 PM PT</div>
+        </div>
+        <div class="match-teams">
+          <div class="team"><span class="team-flag">🇺🇸</span><span class="team-name">USA</span></div>
+          <span class="vs">vs</span>
+          <div class="team"><span class="team-flag">🇵🇾</span><span class="team-name">Paraguay</span></div>
+        </div>
+        <div class="match-meta">
+          <span class="round-badge group">Group C</span>
+          <span class="usa-tag">⭐ USA Opener</span>
+        </div>
+      </div>
+
+      <div class="match-card" data-stage="group" data-usa="false">
+        <div class="match-date">
+          <div class="match-day">Sunday</div>
+          <div class="match-date-num">Jun 15</div>
+          <div class="match-time">TBD</div>
+        </div>
+        <div class="match-teams">
+          <div class="team"><span class="team-flag">🇮🇷</span><span class="team-name">Iran</span></div>
+          <span class="vs">vs</span>
+          <div class="team"><span class="team-flag">🇳🇿</span><span class="team-name">New Zealand</span></div>
+        </div>
+        <div class="match-meta">
+          <span class="round-badge group">Group Stage</span>
+        </div>
+      </div>
+
+      <div class="match-card" data-stage="group" data-usa="false">
+        <div class="match-date">
+          <div class="match-day">Thursday</div>
+          <div class="match-date-num">Jun 18</div>
+          <div class="match-time">TBD</div>
+        </div>
+        <div class="match-teams">
+          <div class="team"><span class="team-flag">🇨🇭</span><span class="team-name">Switzerland</span></div>
+          <span class="vs">vs</span>
+          <div class="team"><span class="team-flag">🇧🇦</span><span class="team-name">Bosnia-Herzegovina</span></div>
+        </div>
+        <div class="match-meta">
+          <span class="round-badge group">Group Stage</span>
+        </div>
+      </div>
+
+      <div class="match-card" data-stage="group" data-usa="false">
+        <div class="match-date">
+          <div class="match-day">Sunday</div>
+          <div class="match-date-num">Jun 21</div>
+          <div class="match-time">TBD</div>
+        </div>
+        <div class="match-teams">
+          <div class="team"><span class="team-flag">🇧🇪</span><span class="team-name">Belgium</span></div>
+          <span class="vs">vs</span>
+          <div class="team"><span class="team-flag">🇮🇷</span><span class="team-name">Iran</span></div>
+        </div>
+        <div class="match-meta">
+          <span class="round-badge group">Group Stage</span>
+        </div>
+      </div>
+
+      <div class="match-card featured" data-stage="group" data-usa="true">
+        <div class="match-date">
+          <div class="match-day">Wednesday</div>
+          <div class="match-date-num">Jun 25</div>
+          <div class="match-time">TBD</div>
+        </div>
+        <div class="match-teams">
+          <div class="team"><span class="team-flag">🇺🇸</span><span class="team-name">USA</span></div>
+          <span class="vs">vs</span>
+          <div class="team"><span class="team-flag">🇹🇷</span><span class="team-name">Turkey</span></div>
+        </div>
+        <div class="match-meta">
+          <span class="round-badge group">Group C</span>
+          <span class="usa-tag">⭐ USA</span>
+        </div>
+      </div>
+
+      <div class="match-card" data-stage="knockout" data-usa="false">
+        <div class="match-date">
+          <div class="match-day">Sunday</div>
+          <div class="match-date-num">Jun 28</div>
+          <div class="match-time">TBD</div>
+        </div>
+        <div class="match-teams">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">TBD</span></div>
+          <span class="vs">vs</span>
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">TBD</span></div>
+        </div>
+        <div class="match-meta">
+          <span class="round-badge r32">Round of 32</span>
+        </div>
+      </div>
+
+      <div class="match-card" data-stage="knockout" data-usa="false">
+        <div class="match-date">
+          <div class="match-day">Thursday</div>
+          <div class="match-date-num">Jul 2</div>
+          <div class="match-time">TBD</div>
+        </div>
+        <div class="match-teams">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">TBD</span></div>
+          <span class="vs">vs</span>
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">TBD</span></div>
+        </div>
+        <div class="match-meta">
+          <span class="round-badge r32">Round of 32</span>
+        </div>
+      </div>
+
+      <div class="match-card" data-stage="knockout" data-usa="false">
+        <div class="match-date">
+          <div class="match-day">Friday</div>
+          <div class="match-date-num">Jul 10</div>
+          <div class="match-time">TBD</div>
+        </div>
+        <div class="match-teams">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">TBD</span></div>
+          <span class="vs">vs</span>
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">TBD</span></div>
+        </div>
+        <div class="match-meta">
+          <span class="round-badge qf">Quarterfinal</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STADIUM -->
+  <section class="stadium-section">
+    <div class="section" style="padding-top: 4rem; padding-bottom: 4rem;">
+      <div class="stadium-grid">
+        <div class="stadium-info">
+          <div class="badge" style="margin-bottom: 1rem;">The Venue</div>
+          <h2>SoFi Stadium<br/><span style="color: var(--gold);">Inglewood, CA</span></h2>
+          <p>One of the most technologically advanced stadiums in the world, SoFi Stadium serves as the crown jewel of the Los Angeles World Cup 2026 experience. Located in Inglewood, just minutes from LAX, the stadium will host 8 of the most anticipated matches of the tournament.</p>
+          <div class="stadium-facts">
+            <div class="fact">
+              <div class="fact-value">70,240</div>
+              <div class="fact-label">Capacity</div>
+            </div>
+            <div class="fact">
+              <div class="fact-value">2020</div>
+              <div class="fact-label">Year Built</div>
+            </div>
+            <div class="fact">
+              <div class="fact-value">8</div>
+              <div class="fact-label">WC Matches</div>
+            </div>
+            <div class="fact">
+              <div class="fact-value">LAX</div>
+              <div class="fact-label">Nearest Airport</div>
+            </div>
+          </div>
+        </div>
+        <div class="stadium-visual">
+          <span>🏟️</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>World Cup 2026 Los Angeles &nbsp;·&nbsp; <a href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/usa/los-angeles" target="_blank">Official FIFA Page</a> &nbsp;·&nbsp; <a href="https://losangelesfwc26.com" target="_blank">LA Official Site</a></p>
+    <p style="margin-top: 0.5rem;">Data sourced from FIFA.com &amp; NBC Los Angeles</p>
+  </footer>
+
+  <script>
+    // Countdown to USA vs Paraguay — June 12, 2026 9:00 PM PT (UTC-7)
+    function updateCountdown() {
+      const target = new Date('2026-06-13T04:00:00Z'); // 9PM PT = 4AM UTC next day
+      const now = new Date();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('mins').textContent = '00';
+        document.getElementById('secs').textContent = '00';
+        return;
+      }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('secs').textContent = String(s).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Filter tabs
+    function filterMatches(type, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.match-card').forEach(card => {
+        if (type === 'all') {
+          card.style.display = '';
+        } else if (type === 'group') {
+          card.style.display = card.dataset.stage === 'group' ? '' : 'none';
+        } else if (type === 'knockout') {
+          card.style.display = card.dataset.stage === 'knockout' ? '' : 'none';
+        } else if (type === 'usa') {
+          card.style.display = card.dataset.usa === 'true' ? '' : 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
